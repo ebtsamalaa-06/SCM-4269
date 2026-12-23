@@ -558,3 +558,7 @@ record RentalRequest(
     int Quantity,
     int Days
 );
+namespace RentalService
+{
+    public partial class Program { }
+}
