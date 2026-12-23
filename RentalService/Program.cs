@@ -466,6 +466,34 @@ app.Map("/ws", async context =>
     }
 });
 
+// RESET CREDITS - ADMIN ONLY
+app.MapPost("/reset", async () =>
+{
+    try
+    {
+        var response = await creditsClient.ResetCreditsAsync(
+            new ResetRequest());
+
+        if (response.Success)
+        {
+            rentals.Clear();
+            nextId = 1;
+
+            return Results.Ok(new
+            {
+                Message = "All credits and rentals reset successfully"
+            });
+        }
+
+        return Results.Problem("Reset failed");
+    }
+    catch (RpcException ex)
+    {
+        return GrpcError(ex);
+    }
+
+}).RequireAuthorization("AdminOnly");
+
 app.Run();
 
 static async Task SendMessage(

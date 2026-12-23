@@ -7,6 +7,7 @@ package credits;
 service Credits {
   rpc GetCredits (ResourceRequest) returns (CreditsReply);
   rpc ChangeCredits (ChangeRequest) returns (CreditsReply);
+  rpc ResetCredits (ResetRequest) returns (ResetReply);
 }
 
 message ResourceRequest {
@@ -21,4 +22,10 @@ message ChangeRequest {
 message CreditsReply {
   string resource_id = 1;
   int32 remaining = 2;
+}
+
+message ResetRequest {}
+
+message ResetReply {
+  bool success = 1;
 }
