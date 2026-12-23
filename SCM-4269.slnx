@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="CreditsService/CreditsService.csproj" />
   <Project Path="RentalService/RentalService.csproj" />
+  <Project Path="SCM4269.Tests/SCM4269.Tests.csproj" />
 </Solution>
