@@ -1,0 +1,1 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><GetAvailability xmlns="http://scm4269.com/soap"><resourceId>INVALID-R99</resourceId></GetAvailability></soap:Body></soap:Envelope>
