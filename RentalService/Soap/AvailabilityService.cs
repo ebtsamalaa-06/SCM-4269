@@ -15,8 +15,9 @@ public class AvailabilityService : IAvailabilityService
 {
     public async Task<int> GetAvailability(string resourceId)
     {
-        using var channel =
-            GrpcChannel.ForAddress("https://localhost:7001");
+        using var channel = GrpcChannel.ForAddress(
+     Environment.GetEnvironmentVariable("GRPC_SERVER")
+     ?? "https://localhost:7001");
 
         var client = new Credits.CreditsClient(channel);
 

@@ -72,9 +72,10 @@ var metadata = app.Services
 
 metadata.HttpGetEnabled = true;
 
-using var channel =
-    GrpcChannel.ForAddress("https://localhost:7001");
-
+using var channel = GrpcChannel.ForAddress(
+    Environment.GetEnvironmentVariable("GRPC_SERVER")
+    ?? "https://localhost:7001");
+    
 var creditsClient = new Credits.CreditsClient(channel);
 
 var notifications =
