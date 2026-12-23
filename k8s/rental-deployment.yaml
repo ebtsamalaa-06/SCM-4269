@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rental-service
+  namespace: scm-4269
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rental-service
+  template:
+    metadata:
+      labels:
+        app: rental-service
+    spec:
+      containers:
+      - name: rental-service
+        image: scm-4269-rental:1.0
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8080
+        env:
+        - name: ASPNETCORE_URLS
+          value: "http://+:8080"
+        - name: GRPC_SERVER
+          value: "http://credits-service:8080"
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: scm-jwt-secret
+              key: jwt-key

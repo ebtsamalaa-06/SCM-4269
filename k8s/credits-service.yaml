@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: credits-service
+  namespace: scm-4269
+spec:
+  selector:
+    app: credits-service
+  ports:
+  - port: 8080
+    targetPort: 8080
