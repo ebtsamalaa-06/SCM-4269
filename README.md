@@ -119,3 +119,35 @@ Submit the GitHub profile URL only.
 - CoreWCF documentation
 - Docker documentation
 - Kubernetes documentation
+## Latest Automated Test Results
+
+- Test framework: xUnit
+- Target framework: .NET 10
+- Total tests: 18
+- Passed: 18
+- Failed: 0
+- Skipped: 0
+
+Execution evidence:
+`evidence/integration-tests.log`
+
+## Verified Local API Results
+
+- REST CRUD: Successful
+- gRPC credit reservation and release: Successful
+- gRPC failure: HTTP 503
+- Insufficient credits: HTTP 409
+- Invalid rental duration: HTTP 400
+- Missing JWT: HTTP 401
+- Non-admin DELETE: HTTP 403
+- Admin DELETE: HTTP 204
+- SOAP availability: HTTP 200
+- SOAP invalid resource: HTTP 500 with SOAP Fault
+- WebSocket subscription and notifications: Successful
+
+## Known Limitations
+
+- Docker and Kubernetes deployment not executed because of insufficient disk space on C:.
+- CI/CD pipeline has not been executed end-to-end.
+- NU1902 dependency vulnerability warning remains unresolved.
+- Automated REST CRUD success-path tests are not yet implemented.
