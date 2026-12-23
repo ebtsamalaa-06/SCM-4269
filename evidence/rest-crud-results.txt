@@ -1,0 +1,26 @@
+REST CRUD Manual Test Results
+
+Project: SCM-4269
+Student ID: 2124268
+
+CREATE:
+Resource: 4269-R1
+Quantity: 2
+Days: 3
+Result: Success
+
+READ:
+Rental ID: 1
+Result: Success
+
+UPDATE:
+Quantity changed from 2 to 3
+Result: Success
+
+DELETE:
+HTTP Status: 204 No Content
+
+Environment:
+.NET 10
+RentalService: http://localhost:5161
+CreditsService: https://localhost:7001
