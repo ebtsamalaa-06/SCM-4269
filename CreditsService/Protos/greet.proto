@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option csharp_namespace = "CreditsService";
+
+package credits;
+
+service Credits {
+  rpc GetCredits (ResourceRequest) returns (CreditsReply);
+  rpc ChangeCredits (ChangeRequest) returns (CreditsReply);
+}
+
+message ResourceRequest {
+  string resource_id = 1;
+}
+
+message ChangeRequest {
+  string resource_id = 1;
+  int32 amount = 2;
+}
+
+message CreditsReply {
+  string resource_id = 1;
+  int32 remaining = 2;
+}
