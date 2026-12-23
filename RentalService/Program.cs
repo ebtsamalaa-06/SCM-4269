@@ -16,8 +16,26 @@ using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer((document, context, cancellationToken) =>
+    {
+        document.Info.Title = "SCM-4269 Equipment Rental API";
+        document.Info.Version = "1.0";
+        document.Info.Description =
+            "Equipment Rental REST API using gRPC, SOAP, WebSocket and JWT.";
 
+        return Task.CompletedTask;
+    });
+
+    options.AddOperationTransformer((operation, context, cancellationToken) =>
+    {
+        operation.Description =
+            "Credits = Quantity * Days. Rental days must be between 1 and 4.";
+
+        return Task.CompletedTask;
+    });
+});
 builder.Services.AddServiceModelServices();
 builder.Services.AddServiceModelMetadata();
 builder.Services.AddSingleton<AvailabilityService>();
