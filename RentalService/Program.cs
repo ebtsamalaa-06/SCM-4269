@@ -1,4 +1,4 @@
-
+using RentalService.Validation;
 using CreditsService;
 using Grpc.Net.Client;
 using Grpc.Core;
@@ -75,7 +75,7 @@ metadata.HttpGetEnabled = true;
 using var channel = GrpcChannel.ForAddress(
     Environment.GetEnvironmentVariable("GRPC_SERVER")
     ?? "https://localhost:7001");
-    
+
 var creditsClient = new Credits.CreditsClient(channel);
 
 var notifications =
@@ -143,9 +143,7 @@ app.MapGet("/rentals/{id}", (int id) =>
 // CREATE RENTAL
 app.MapPost("/rentals", async (RentalRequest request) =>
 {
-    if (request.Quantity <= 0 ||
-        request.Days < 1 ||
-        request.Days > 4)
+    if (!RentalValidator.IsValid(request.Quantity, request.Days))
     {
         return Results.BadRequest("Invalid quantity or days");
     }
@@ -210,9 +208,7 @@ app.MapPut("/rentals/{id}",
     if (!rentals.TryGetValue(id, out var old))
         return Results.NotFound("Rental not found");
 
-    if (request.Quantity <= 0 ||
-        request.Days < 1 ||
-        request.Days > 4)
+    if (!RentalValidator.IsValid(request.Quantity, request.Days))
     {
         return Results.BadRequest("Invalid quantity or days");
     }
